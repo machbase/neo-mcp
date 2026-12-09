@@ -104,8 +104,9 @@ unrelated later operation.
 back when `fn` throws. `conn.tx(fn)` provides the same behavior on an existing
 connection.
 
-Transactions are supported only for regular tables created with `CREATE TABLE`.
-They are not supported for log tables or tag tables; those operations can fail
+Transactions are supported only for TRANSACTION tables, which are created with
+plain `CREATE TABLE` (or `CREATE TRANSACTION TABLE`). They are not supported
+for LOG tables (`CREATE LOG TABLE`) or TAG tables (`CREATE TAG TABLE`); those operations can fail
 with errors such as `MACHCLI-ERR-2362`.
 
 ```js

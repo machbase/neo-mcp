@@ -21,6 +21,28 @@ another logical database. Use `neo://machbase/table/{table}` for the current tab
 - Treat identifiers returned by metadata tools as authoritative.
 - Keep exploratory queries read-only unless the configured DB user is intentionally a development user.
 
+## Table Types and CREATE TABLE Syntax
+
+Since Machbase 8.7 the table type is selected only by the `CREATE` keyword
+(see https://docs.machbase.com/dbms/reference/sql/syntax/ddl-syntax/):
+
+| Statement | Table type |
+|---|---|
+| `CREATE TABLE` (no type keyword) | TRANSACTION: relational data, UPDATE/DELETE, transactions |
+| `CREATE TRANSACTION TABLE` / `CREATE TXN TABLE` | TRANSACTION (same as above) |
+| `CREATE LOG TABLE` | LOG: append-oriented time-series logs with `_arrival_time` |
+| `CREATE TAG TABLE` | TAG: name/time/value time series; `BASETIME` column required |
+| `CREATE LOOKUP TABLE` | LOOKUP: memory-resident, `PRIMARY KEY` required |
+| `CREATE VOLATILE TABLE` | VOLATILE: memory-resident, data lost on restart |
+
+- Plain `CREATE TABLE` does **not** create a LOG table. Write
+  `CREATE LOG TABLE` explicitly when log-table semantics (append-oriented
+  ingestion, `_arrival_time`, DURATION queries) are intended.
+- The old type aliases `RDB` and `TRX` are not supported.
+- TRANSACTION tables are Standard Edition only; Cluster Edition rejects
+  `CREATE TABLE`, `CREATE TRANSACTION TABLE`, and `CREATE TXN TABLE`.
+- Transactions (`BEGIN`/`COMMIT`/`ROLLBACK`) apply only to TRANSACTION tables.
+
 ## LOG TABLE Arrival Time
 
 Machbase LOG TABLEs provide the database-managed `_arrival_time` pseudo-column

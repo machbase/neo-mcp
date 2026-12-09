@@ -41,8 +41,9 @@ try {
 
 For high-volume ingestion, prefer `conn.append(tableName)` with `append()`,
 `flush()`, and `close()` rather than one `exec()` per row. Transactions are
-available through `db.tx()` or `conn.tx()` only for regular tables created with
-`CREATE TABLE`; tag/log tables do not support transactions.
+available through `db.tx()` or `conn.tx()` only for TRANSACTION tables created
+with plain `CREATE TABLE`; LOG tables (`CREATE LOG TABLE`) and TAG tables do not
+support transactions.
 
 ## MCP sequence
 
